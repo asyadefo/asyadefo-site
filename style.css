@@ -561,120 +561,27 @@ site-header,site-footer{display:block}
   .s-arrow{width:22vw;top:0}
 }
 
+
 /* =====================================================
-   ПРАВКИ (октябрь): телефон-главная, бургер, бегущая строка, архив
+   ДОБАВЛЕНО: пункт «материалы» в шапке и бургер на телефоне.
+   Всё выше этой строки — без изменений.
    ===================================================== */
-
-/* архив на телефоне: цветная, пока карточка в середине экрана (см. archive.js) */
-.arch.is-seen .media img,.arch.is-seen .media video{filter:none}
-.arch.is-seen .media{transform:scale(var(--zoom))}
-
-/* бургер: на компьютере скрыт */
+.nav a:nth-child(1){left:calc(40.25vw - 5px)}
+.nav a:nth-child(2){left:calc(50.8vw - 5px)}
+.nav a:nth-child(3){left:calc(62vw - 5px)}
+.nav a:nth-child(4){left:calc(71.4vw - 5px);right:auto}
+.nav a:nth-child(5){right:calc(var(--pad) - 5px)}
 .burger{display:none}
-.header{transition:background .3s}
-.header .logo{z-index:3;transition:opacity .3s}
-html.menu-open{overflow:hidden}
 
+/* ================= БУРГЕР (телефон) ================= */
 @media(max-width:700px){
-  :root{--txt:max(13px,3.5vw)}          /* общий размер текста на телефоне */
-  .dbr{display:none}                     /* переносы строк из десктопа на телефоне не нужны */
-
-  /* ---------- шапка + бургер (как в макете: белый кружок с тремя линиями) ---------- */
-  .burger{display:block;position:absolute;right:var(--pad);top:50%;width:max(40px,10.4vw);height:max(40px,10.4vw);margin-top:calc(max(40px,10.4vw)/-2);padding:0;border:0;border-radius:50%;background:transparent;color:var(--blue);cursor:pointer;z-index:3;transition:background .3s}
-  .burger span{position:absolute;left:27.5%;width:45%;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform .3s,opacity .3s}
-  .burger span:nth-child(1){top:36%}
-  .burger span:nth-child(2){top:50%}
-  .burger span:nth-child(3){top:64%}
-  .header.is-top{background:transparent}
-  .header.is-top .logo{opacity:0;pointer-events:none}
-  .header.is-top .burger{background:#fff}          /* над синим блоком: белый кружок */
-  .header.is-open{background:#fff}
-  .header.is-open .logo{opacity:1;pointer-events:auto}
-  .header.is-open .burger{background:transparent}
-  .header.is-open .burger span:nth-child(1){top:50%;transform:rotate(45deg)}
-  .header.is-open .burger span:nth-child(2){opacity:0}
-  .header.is-open .burger span:nth-child(3){top:50%;transform:rotate(-45deg)}
-
-  /* меню: белый экран с крупными ссылками */
-  .header .nav{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:4vw;padding:0 var(--pad);background:#fff;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s linear .3s}
-  .header.is-open .nav{opacity:1;visibility:visible;transition:opacity .3s}
-  .header .nav a,.header .nav a:nth-child(n){position:relative;left:auto;right:auto;top:auto;transform:none;width:max-content;padding:0 0 .05em;font-family:var(--serif);font-style:italic;font-size:15vw;line-height:1.05}
-
-  /* ---------- главная: синий блок вместо фото, белый текст, бейдж под ним ---------- */
-  .home{padding-top:0}
-  .hero{position:relative;z-index:25;display:flex;flex-direction:column;justify-content:flex-end;
-    height:94.7vw;                       /* высота синего блока (из макета) */
-    padding-bottom:2.8vw;background:var(--blue);color:var(--bg)}
-  .hero .strip{display:none}             /* фото на телефоне заменено синим блоком */
-  .hero .brand h1{margin-top:0;line-height:.95}
-  .acc{display:none}                     /* на телефоне «asyadefo» без ударения, как в макете */
-  .hero .sub{grid-template-columns:1fr;row-gap:7.5vw;margin-top:4vw;font-size:4.25vw;line-height:1.2}
-  .hero .sub>div:last-child{text-align:right}
-  .hero .pill{border-color:var(--bg)}
-  .tw .hero .pill{border-color:transparent}
-  .tw .hero .pill.show{border-color:var(--bg)}
-
-  /* бейдж: лента выезжает из-под нижней кромки синего блока.
-     Точные размеры и положение скрипт считает сам (см. index.html, «бейдж встаёт ровно как в макете»);
-     значения ниже — запасные, если картинку не удалось прочитать. */
-  .badge{
-    --bw:46vw; --px:.5; --pivot-x:50%; --lift:10vw;
-    top:calc(94.7vw - var(--lift));
-    width:var(--bw);
-    left:calc(50vw - var(--bw)*var(--px));
-  }
-  .badge-swing{pointer-events:auto;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-
-  /* ниже бейджа — стрелка (195vw от верха, как в макете) и «обо мне» */
-  .about{margin-top:112.3vw; margin-bottom:20.3vw}
-  .scroll-arrow{top:-12vw;width:13.6vw;margin-left:-6.8vw}
-
-  /* ---------- работы: по одной большой в строке ---------- */
-  .proj-grid{grid-template-columns:1fr;row-gap:9vw}
-  .proj-grid .proj{grid-column:1 / -1}
-
-  /* ---------- «Есть идея? Обсудим.» крупно, в две строки ---------- */
-  .contact__title .fit .l1,.contact__title .fit .l2{display:block}
-
-  /* ---------- зеркало для телефона: img/plate-mobile.png (1387×1829) ---------- */
-  .frame{width:100vw;margin-left:0;aspect-ratio:1387/1829}
-
-  /* «я считаю…»: весь текст лежит в безопасной зоне белого листка. Зона измерена по plate-mobile.png:
-     по ширине от 26,3 до 75,7 cqw, по высоте от 55,5 до 111,4 cqw (cqw = доля ширины зеркала).
-     Размеры тоже в cqw, поэтому листок и текст масштабируются вместе. */
-  .believe{left:26.5cqw;top:56cqw;width:49cqw}
-  .believe h3{font-size:9cqw;line-height:.8;white-space:normal}
-  .believe h3 small{display:inline-block;width:24cqw;white-space:normal;font-size:2.8cqw;line-height:1.15;margin-left:1cqw}
-  .believe p{white-space:normal;font-size:2.8cqw;line-height:1.2;padding-left:0}
-  .believe p:first-of-type{margin-top:2.6cqw}
-  .believe p+p{margin-top:.9em}
-}
-
-/* ---------- сайт не должен ездить вправо ---------- */
-html,body{overflow-x:hidden;max-width:100%}
-main{overflow-x:clip}
-.picture-fix{display:contents}
-.frame picture{display:contents}
-.plate{position:absolute;display:block}
-
-/* «связь» на телефоне: стрелка справа от заголовка, не заходит на текст (по макету) */
-@media(max-width:1500px){
-  .s-arrow{right:2.4vw;top:2vw;width:20.7vw}
-  .contact__text{margin-top:4.5vw}
-}
-
-/* стикеры на телефоне: положение */
-@media (max-width:700px){
-  .frame-wrap .s-omg     {left:1vw !important;  right:auto !important; top:-12% !important; width:30vw !important}
-  .frame-wrap .s-question{left:2vw !important;  right:auto !important; top:15% !important;  width:20vw !important}
-  .frame-wrap .s-heart   {left:3vw !important;  right:auto !important; top:82% !important;  width:20vw !important}
-
-  .frame-wrap .s-cursor  {right:6vw !important; left:auto !important;  top:-15% !important; width:27vw !important}
-  .frame-wrap .s-cool    {right:1vw !important; left:auto !important;  top:38% !important;  width:20vw !important}
-  .frame-wrap .s-flower  {right:2vw !important; left:auto !important;  top:90% !important; width:30vw !important}
-}
-
-/* телефон: всё после стрелки ниже, стрелка остаётся на месте */
-@media (max-width:700px){
-  .about{padding-top:12vw}
+  .header{background:none;pointer-events:none}
+  .header .logo{display:none}
+  .burger{display:block;position:absolute;z-index:2;right:20px;top:calc(env(safe-area-inset-top,0px) + 8px);width:45px;height:45px;border:0;border-radius:50%;background:#fff;color:var(--blue);cursor:pointer;pointer-events:auto}
+  .burger i,.burger i::before,.burger i::after{display:block;width:22px;height:2px;margin:0 auto;background:currentColor;content:""}
+  .burger i::before{transform:translateY(-7px)}
+  .burger i::after{transform:translateY(5px)}
+  .nav{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;background:#fff;pointer-events:auto;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
+  .header .nav a{position:static;transform:none;font-size:19px}
+  .header.is-open .nav{visibility:visible;opacity:1}
 }
