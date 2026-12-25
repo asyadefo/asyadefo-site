@@ -16,20 +16,18 @@
    ===================================================== */
 (() => {
 
-  // Корень сайта = папка, где лежит site.js. От него считаются логотип и ссылки на главную,
-  // поэтому шапка одинаково работает на / , /concept/ , /404.html и т.д.
-  const ROOT = new URL('.', document.currentScript.src).pathname;
-
   /* ---------- НАСТРОЙКИ: ШАПКА ---------- */
-  const HOME = ROOT;                  // адрес главной: «/» (без index.html)
-  const LOGO = ROOT + 'img/logo.png';        // логотип слева
+  const HOME = 'index.html';          // файл главной страницы
+  const LOGO = 'img/logo.png';        // логотип слева
   // Пункты меню слева направо. target — id раздела на главной странице.
   const NAV = [
-    { key: 'about',   text: 'обо мне', target: 'about' },
-    { key: 'works',   text: 'работы',  target: 'works' },
-    { key: 'archive', text: 'архив',   target: 'archive' },
-    { key: 'contact', text: 'связь',   target: 'contact' },   // «связь» всегда ведёт вниз, в подвал
+    { key: 'works',     text: 'работы',    target: 'portfolio-works' },
+    { key: 'about',     text: 'обо мне',   target: 'about' },
+    { key: 'archive',   text: 'архив',     target: 'archive' },
+    { key: 'materials', text: 'материалы', page: 'materials.html' },
+    { key: 'contact',   text: 'связь',     target: 'contact' },   // «связь» всегда ведёт вниз, в подвал
   ];
+
 
   /* ---------- НАСТРОЙКИ: ПОДВАЛ ---------- */
   const WORDMARK  = 'asyadefo';                                // большая надпись
@@ -47,47 +45,26 @@
     connectedCallback() {
       const home = this.hasAttribute('home');
       const active = this.getAttribute('active') || '';
-      const url = t => t === 'contact' ? '#contact' : (home ? '#' + t : HOME + '#' + t);
+      const url = t => home ? '#' + t : HOME + '#' + t;
       const links = NAV.map(n =>
-        `<a href="${url(n.target)}"${n.key === active ? ' class="active"' : ''}>${n.text}</a>`).join('');
+        `<a href="${n.page || url(n.target)}"${n.key === active ? ' class="active"' : ''}>${n.text}</a>`).join('');
       this.innerHTML =
-        `<header class="header${home ? ' is-top' : ''}">` +
-        `<a class="logo" href="${HOME}" aria-label="asyadefo"><img src="${LOGO}" alt="asyadefo"></a>` +
-        `<nav class="nav" id="site-nav">${links}</nav>` +
-        `<button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>` +
-        `</header>`;
+        `<header class="header">` +
+        `<a class="logo" href="${home ? '#top' : HOME}" aria-label="asyadefo"><img src="${LOGO}" alt="asyadefo"></a>` +
+        `<button class="burger" type="button" aria-label="Меню" aria-expanded="false"><i></i></button>` +
+        `<nav class="nav">${links}</nav></header>`;
 
-      const hd = this.querySelector('.header');
-      const bt = this.querySelector('.burger');
-
-      // бургер (виден только на телефоне)
-      const setOpen = o => {
-        hd.classList.toggle('is-open', o);
-        bt.setAttribute('aria-expanded', String(o));
-        document.documentElement.classList.toggle('menu-open', o);
-      };
-      bt.addEventListener('click', () => setOpen(!hd.classList.contains('is-open')));
-      this.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => setOpen(false)));
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
-      window.matchMedia('(min-width: 701px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
-
-      if (home) {
-        // логотип на главной: наверх, без «#top» в адресе
-        this.querySelector('.logo').addEventListener('click', e => {
-          e.preventDefault(); setOpen(false);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          history.replaceState(null, '', location.pathname + location.search);
-        });
-        // на телефоне шапка прозрачная, пока над ней синий блок; потом становится белой
-        const upd = () => {
-          const hero = document.querySelector('.hero');
-          hd.classList.toggle('is-top', !!hero && hero.getBoundingClientRect().bottom > hd.offsetHeight);
-        };
-        window.addEventListener('scroll', upd, { passive: true });
-        window.addEventListener('resize', upd);
-        document.addEventListener('DOMContentLoaded', upd);
-        upd();
+      // пришли с другой страницы по ссылке на раздел: доводим прокрутку, когда всё загрузилось
+      if (home && location.hash) {
+        addEventListener('load', () => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }), { once: true });
       }
+
+      // бургер на телефоне
+      const header = this.querySelector('.header'), burger = this.querySelector('.burger');
+      const toggle = open => { header.classList.toggle('is-open', open); burger.setAttribute('aria-expanded', open); };
+      burger.addEventListener('click', () => toggle(!header.classList.contains('is-open')));
+      header.querySelector('.nav').addEventListener('click', e => { if (e.target.closest('a')) toggle(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
     }
   }
 
