@@ -31,14 +31,27 @@
     clearTimeout(timer);
     const img = art.querySelector('img');
     if (!img) return;
-    peek.querySelector('img').src = img.src;
+    const big = peek.querySelector('img');
+    big.src = img.src;
+    // ставим картинку поверх её карточки, не выходя за края экрана
+    const card = art.closest('.item').getBoundingClientRect();
+    const ratio = img.naturalHeight / img.naturalWidth || 1;
+    const top = (document.querySelector('.header')?.offsetHeight || 0) + 8;
+    let w = card.width * (ratio > 1 ? .94 : 1.08);
+    let h = w * ratio;
+    const maxH = innerHeight - top - 8;
+    if (h > maxH) { h = maxH; w = h / ratio; }
+    const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+    const x = clamp(card.left + (card.width - w) / 2, 8, document.documentElement.clientWidth - w - 8);
+    const y = clamp(card.top + (card.height - h) / 2, top, innerHeight - h - 8);
+    Object.assign(big.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
     peek.classList.add('is-open');
     peek.classList.toggle('is-pinned', !!pin);
   }
   function hide() { clearTimeout(timer); peek.classList.remove('is-open', 'is-pinned'); }
   peek.addEventListener('click', hide);
   addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
-  addEventListener('scroll', () => { if (peek.matches('.is-open:not(.is-pinned)')) hide(); }, { passive: true });
+  addEventListener('scroll', () => { if (peek.classList.contains('is-open')) hide(); }, { passive: true });
 
   /* если файла ещё нет, не даём скачать страницу с ошибкой вместо него */
   async function check(e, file) {
