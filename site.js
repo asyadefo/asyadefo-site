@@ -17,14 +17,15 @@
 (() => {
 
   /* ---------- НАСТРОЙКИ: ШАПКА ---------- */
+   const HOME = ROOT;                  // адрес главной: «/» (без index.html)
+  const LOGO = ROOT + 'img/logo.png';        // логотип слева
   const HOME = 'index.html';          // файл главной страницы
   const LOGO = 'img/logo.png';        // логотип слева
-  // Пункты меню слева направо. target — id раздела на главной странице.
   const NAV = [
     { key: 'works',     text: 'работы',    target: 'portfolio-works' },
     { key: 'about',     text: 'обо мне',   target: 'about' },
     { key: 'archive',   text: 'архив',     target: 'archive' },
-    { key: 'materials', text: 'материалы', page: 'materials.html' },
+    { key: 'materials', text: 'материалы', page: 'materials' },
     { key: 'contact',   text: 'связь',     target: 'contact' },   // «связь» всегда ведёт вниз, в подвал
   ];
 
