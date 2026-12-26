@@ -143,3 +143,21 @@ button.item__art{border:0;padding:0;color:var(--blue);font-family:inherit;cursor
 .mat .back,.mat .up,.mat .item__btn,.mat .sets button{font-size:var(--txt)}
 .item__msg{margin-top:.5em;font-size:var(--txt)}
 @media (max-width:700px){.mat{--txt:max(13px,3.5vw)}}
+
+/* обои: картинка во всю ширину карточки (пустой верх обрезается; целиком — в предпросмотре) */
+.cat--wallpapers .item__art{aspect-ratio:2/3}
+.cat--wallpapers .item__art img{object-fit:cover;object-position:bottom;padding:0}
+
+/* телефон: стопки меньше и разлетаются не за края экрана */
+@media (max-width:700px){
+  .mcard__art{--h:50vw}
+  .mat__grid{gap:12vw}
+  .mat__shelf{padding-top:4vw}
+  .n3 img:nth-child(1){--hx:-34%;--hy:-6%;--hr:-9deg}
+  .n3 img:nth-child(2){--hy:-12%}
+  .n3 img:nth-child(3){--hx:34%;--hy:-2%;--hr:8deg}
+  .n3.mcard__art--months img:nth-child(1){--hx:-24%}
+  .n3.mcard__art--months img:nth-child(3){--hx:20%;--hy:8%;--hr:4deg}
+  .n2 img:nth-child(1){--hx:-42%;--hr:-9deg}
+  .n2 img:nth-child(2){--hx:42%;--hr:9deg}
+}
