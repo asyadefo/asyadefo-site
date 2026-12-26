@@ -21,7 +21,7 @@
   const LOGO = '/img/logo.png';        // логотип слева
   // Пункты меню слева направо. target — id раздела на главной странице.
   const NAV = [
-    { key: 'works',     text: 'работы',    target: 'portfolio-works' },
+    { key: 'works',     text: 'работы',    target: 'works' },
     { key: 'about',     text: 'обо мне',   target: 'about' },
     { key: 'archive',   text: 'архив',     target: 'archive' },
     { key: 'materials', text: 'материалы', page: '/materials' },
@@ -136,12 +136,28 @@
   if (/\/index\.html$/.test(location.pathname)) {
     history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
   }
+  // пришли с другой страницы по адресу /#раздел: прокручиваем к разделу и убираем # из адреса.
+  // Не ждём загрузки всех картинок, иначе # долго висит в строке
+  function toSection() {
+    let id = decodeURIComponent(location.hash.slice(1));
+    if (id === 'portfolio-works') id = 'works';          // старые ссылки «Все работы»
+    const target = id && document.getElementById(id);
+    if (!target) return;
+    const go = () => target.scrollIntoView({ behavior: 'instant' });
+    history.replaceState(null, '', location.pathname + location.search);
+    go();
+    let touched = false;
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { touched = true; }, { once: true, passive: true }));
+    // пока подгружаются шрифты и картинки, страница может «поехать»: поправляем, если человек ещё не листал сам
+    const again = () => { if (!touched) go(); };
+    document.fonts?.ready.then(again);
+    [300, 1000].forEach(ms => setTimeout(again, ms));
+    addEventListener('load', again, { once: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', toSection);
+  else toSection();
+
   addEventListener('load', () => {
-    if (location.hash) {
-      const id = location.hash.slice(1);
-      const target = document.getElementById(id) || (id === 'portfolio-works' && document.getElementById('works'));
-      if (target) target.scrollIntoView({ behavior: 'instant' });
-    }
     if (document.querySelector('link[rel~="icon"]')) return;
     fetch('/').then(r => r.text()).then(html => {
       new DOMParser().parseFromString(html, 'text/html').querySelectorAll('link[rel~="icon"]').forEach(link => {
@@ -152,8 +168,6 @@
     }).catch(() => {});
   });
 })();
-
-
 
 
 /* ===== ДОБАВЛЕНО: без висячих предлогов. Вставить в самый конец site.js ===== */
