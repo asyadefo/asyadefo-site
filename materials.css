@@ -1,9 +1,9 @@
 /* страница «Материалы»; общие стили лежат в style.css */
-.mat{--mt:clamp(15px,1.69vw,32px)}
+.mat{--mt:var(--txt)}
 .mat__head{position:relative;padding:0 var(--pad) 7vw}
-.mat__title{margin-top:5vw;font-family:var(--serif);font-style:italic;font-weight:400;font-size:7vw;line-height:1.1;letter-spacing:-.02em}
-.mat__lead{max-width:82vw;margin-top:1.4vw;font-size:var(--mt);line-height:1.16;font-weight:300}
-.mat__lead strong{font-weight:700}
+.mat__title{margin-top:5vw;font-family:var(--serif);font-style:italic;font-weight:400;font-size:6.5vw;line-height:1.1;letter-spacing:-.02em}
+.mat__lead{max-width:82vw;margin-top:1.4vw;font-size:var(--mt);line-height:1.16;font-weight:400}
+.mat__lead strong{font-weight:600}
 .mat__cursor{position:absolute;right:2.1vw;top:7.4vw;width:8.8vw;height:auto;pointer-events:none}
 
 .mat__shelf{background:#fff;border-radius:.625vw .625vw 0 0;padding:5.3vw var(--pad) 9.4vw}
@@ -27,15 +27,15 @@
 .n3.mcard__art--months img:nth-child(3){--x:-2%;--y:10%;--hx:32%;--hy:6%;--hr:6deg}
 .n2 img:nth-child(1){--x:-14%;--r:-4deg;--hx:-52%;--hy:-6%;--hr:-12deg}
 .n2 img:nth-child(2){--x:14%;--r:8deg;--hx:52%;--hy:-12%;--hr:12deg}
-.mcard__title{margin-top:1.4vw;font-size:var(--mt);font-weight:700}
-.mcard__text{max-width:22em;margin-top:.6em;font-size:var(--mt);font-weight:300;line-height:1.16;text-wrap:balance}
+.mcard__title{margin-top:1.4vw;font-size:var(--mt);font-weight:600}
+.mcard__text{max-width:22em;margin-top:.6em;font-size:var(--mt);font-weight:400;line-height:1.16;text-wrap:balance}
 
 @media (hover:hover){.mcard:hover .mcard__art img{transform:translate(calc(-50% + var(--hx,0%)),calc(-50% + var(--hy,0%))) rotate(var(--hr,0deg))}}
 .mcard:focus-visible .mcard__art img,.mcard:active .mcard__art img,.mcard.is-open .mcard__art img{transform:translate(calc(-50% + var(--hx,0%)),calc(-50% + var(--hy,0%))) rotate(var(--hr,0deg))}
 .mcard:focus-visible{outline:1px solid var(--blue);outline-offset:6px}
 
 @media (max-width:700px){
-  .mat{--mt:clamp(14px,3.8vw,22px)}
+  
   .mat__head{padding-bottom:12vw}
   .mat__title{margin-top:10vw;font-size:14vw}
   .mat__lead{max-width:none;margin-top:2vw}
@@ -53,11 +53,11 @@
 
 /* ===== ВНУТРЕННИЕ СТРАНИЦЫ ===== */
 .cat{padding:0 var(--pad) 9.4vw}
-.cat__title{margin-top:5vw;font:italic 400 6.7vw/1.1 var(--serif);letter-spacing:-.02em}
+.cat__title{margin-top:5vw;font:italic 400 6.5vw/1.05 var(--serif);letter-spacing:-.02em}
 .cat__title br{display:none}
-.cat__sub{margin-top:1.2vw;font-size:var(--mt);font-weight:300}
+.cat__sub{margin-top:1.2vw;font-size:var(--mt);font-weight:400}
 .sets{margin-top:3.2vw}
-.sets h2{font-size:calc(var(--mt)*1.13);font-weight:700}
+.sets h2{font-size:calc(var(--mt)*1.13);font-weight:600}
 .sets__list{display:flex;flex-wrap:wrap;gap:.8vw;margin-top:1.2vw}
 .sets button{padding:.5em 1.45em;border:1.5px solid var(--blue);border-radius:99px;background:none;color:var(--blue);font:inherit;font-size:var(--mt);cursor:pointer;transition:background .25s,color .25s}
 .sets button[aria-pressed="true"]{background:var(--blue);color:#fff}
@@ -69,9 +69,9 @@
 .cat--months .item__art{aspect-ratio:1700/1203}
 .cat--wallpapers .item__art{aspect-ratio:4/5}
 .cat--wallpapers .item__art img{object-fit:contain;object-position:center;padding:1.5vw}
-.item__title{margin-top:1.2vw;font-size:var(--mt);font-weight:700}
-.item__note{margin-top:.25em;font-size:var(--mt);font-weight:300}
-.item__btn{margin-top:.6em;padding:.6em 1.45em;border:1.5px solid var(--blue);border-radius:.5vw;font-size:var(--mt);font-weight:700;transition:background .25s,color .25s}
+.item__title{margin-top:1.2vw;font-size:var(--mt);font-weight:600}
+.item__note{margin-top:.25em;font-size:var(--mt);font-weight:400}
+.item__btn{margin-top:.6em;padding:.6em 1.45em;border:1.5px solid var(--blue);border-radius:.5vw;font-size:var(--mt);font-weight:600;transition:background .25s,color .25s}
 .item__btn:hover{background:var(--blue);color:#fff}
 .item__btn:focus-visible,.sets button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
@@ -105,7 +105,8 @@ button.item__art{border:0;padding:0;color:var(--blue);font-family:inherit;cursor
 .peek{position:fixed;inset:0;z-index:600;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.42);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s}
 .peek.is-open{opacity:1;visibility:visible}
 .peek.is-pinned{pointer-events:auto;cursor:zoom-out}
-.peek img{width:min(80vw,120vh);height:86vh;object-fit:contain;filter:drop-shadow(0 1vw 2vw rgba(0,0,0,.3))}
+.peek img{position:absolute;border-radius:.6vw;filter:drop-shadow(0 .8vw 1.6vw rgba(0,0,0,.3));transform:scale(.94);transition:transform .25s cubic-bezier(.2,.8,.2,1.2)}
+.peek.is-open img{transform:none}
 .peek button{display:none;position:absolute;top:16px;right:20px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--blue);font-size:28px;cursor:pointer}
 .peek.is-pinned button{display:block}
 .cat.mat{padding-bottom:4vw}
@@ -123,3 +124,22 @@ button.item__art{border:0;padding:0;color:var(--blue);font-family:inherit;cursor
   .mat__shelf{padding-bottom:10vw}
   .up svg{width:14px}
 }
+
+/* кнопки и заголовки в духе остального сайта */
+.item__btn,.cat__all.item__btn{font-weight:400;border-width:1px}
+.sets h2{font-size:calc(var(--txt)*1.25)}
+.sets button{border-width:1px}
+@media (max-width:700px){.sets h2{font-size:calc(var(--txt)*1.25)}}
+
+/* курсор: вылетает из-за правого края и парит */
+.mat__cursor{animation:cursor-in 1.4s .4s cubic-bezier(.2,.8,.2,1.2) both,cursor-float 3.2s 1.8s ease-in-out infinite}
+@keyframes cursor-in{from{transform:translate(28vw,6vw) rotate(34deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes cursor-float{0%,100%{translate:0 0;rotate:0deg}50%{translate:-.6vw 1.2vw;rotate:-6deg}}
+@media (prefers-reduced-motion:reduce){.mat__cursor{animation:none}}
+
+/* ===== РАЗМЕР ТЕКСТА: как на главной. Менять здесь ===== */
+.mat{--txt:clamp(11px,1.6vw,19px);--mt:var(--txt);font-size:var(--txt)}
+.mat .sets h2{font-size:var(--txt)}
+.mat .back,.mat .up,.mat .item__btn,.mat .sets button{font-size:var(--txt)}
+.item__msg{margin-top:.5em;font-size:var(--txt)}
+@media (max-width:700px){.mat{--txt:max(13px,3.5vw)}}
