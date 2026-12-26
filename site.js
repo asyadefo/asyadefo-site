@@ -152,3 +152,53 @@
     }).catch(() => {});
   });
 })();
+
+
+
+
+/* ===== ДОБАВЛЕНО: без висячих предлогов. Вставить в самый конец site.js ===== */
+(() => {
+  // после этих слов строка не переносится
+  const SHORT = /^[«("„]*(а|в|во|и|к|ко|о|об|с|со|у|я|на|по|за|из|от|до|не|ни|но|же|ли|бы|для|без|над|под|при|про|или|что|как|это|мое|моё)$/i;
+  const BLOCK = 'p,div,li,h1,h2,h3,h4,a,button,section,figcaption';
+
+  function fix() {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    let word = '', block = null, node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeType === 1) { if (node.tagName === 'BR') word = ''; continue; }
+      const parent = node.parentElement;
+      if (parent.closest('script,style')) continue;
+      const own = parent.closest(BLOCK);
+      if (own !== block) { block = own; word = ''; }
+      // идём по буквам: так работает и там, где текст разбит на буквы «печатной машинкой»
+      let out = '';
+      for (const ch of node.nodeValue) {
+        if (/\s/.test(ch)) {
+          out += SHORT.test(word) || out.endsWith('\u00a0') ? '\u00a0' : ch;
+          if (!SHORT.test(word)) word = '';
+        } else {
+          if (out.endsWith('\u00a0')) word = '';
+          if (ch === '—' && /\s$/.test(out)) out = out.slice(0, -1) + '\u00a0';
+          word += ch;
+          out += ch;
+        }
+      }
+      if (/\u00a0$/.test(out)) word = '';
+      if (out !== node.nodeValue) node.nodeValue = out;
+    }
+  }
+
+  function start() {
+    fix();
+    // новые тексты (карточки материалов, окно архива) тоже обрабатываем
+    let queued = false;
+    new MutationObserver(() => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; fix(); });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
