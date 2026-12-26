@@ -563,34 +563,7 @@ site-header,site-footer{display:block}
 
 
 /* =====================================================
-   ДОБАВЛЕНО: пункт «материалы» в шапке и бургер на телефоне.
-   Всё выше этой строки — без изменений.
-   ===================================================== */
-.nav a:nth-child(1){left:calc(40.25vw - 5px)}
-.nav a:nth-child(2){left:calc(50.8vw - 5px)}
-.nav a:nth-child(3){left:calc(62vw - 5px)}
-.nav a:nth-child(4){left:calc(71.4vw - 5px);right:auto}
-.nav a:nth-child(5){right:calc(var(--pad) - 5px)}
-.burger{display:none}
-
-/* ================= БУРГЕР (телефон) ================= */
-@media(max-width:700px){
-  .header{background:none;pointer-events:none}
-  .header .logo{display:none}
-  .burger{display:block;position:absolute;z-index:2;right:20px;top:calc(env(safe-area-inset-top,0px) + 8px);width:45px;height:45px;border:0;border-radius:50%;background:#fff;color:var(--blue);cursor:pointer;pointer-events:auto}
-  .burger i,.burger i::before,.burger i::after{display:block;width:22px;height:2px;margin:0 auto;background:currentColor;content:""}
-  .burger i::before{transform:translateY(-7px)}
-  .burger i::after{transform:translateY(5px)}
-  .nav{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;background:#fff;pointer-events:auto;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
-  .header .nav a{position:static;transform:none;font-size:19px}
-  .header.is-open .nav{visibility:visible;opacity:1}
-}
-
-
-/* =====================================================
    ПРАВКИ (октябрь): телефон-главная, бургер, бегущая строка, архив
-   ДОБАВЛЕНО: пункт «материалы» в шапке и бургер на телефоне.
-   Всё выше этой строки — без изменений.
    ===================================================== */
 
 /* архив на телефоне: цветная, пока карточка в середине экрана (см. archive.js) */
@@ -711,15 +684,6 @@ main{overflow-x:clip}
 /* телефон: всё после стрелки ниже, стрелка остаётся на месте */
 @media (max-width:700px){
   .about{padding-top:12vw}
-  .header{background:none;pointer-events:none}
-  .header .logo{display:none}
-  .burger{display:block;position:absolute;z-index:2;right:20px;top:calc(env(safe-area-inset-top,0px) + 8px);width:45px;height:45px;border:0;border-radius:50%;background:#fff;color:var(--blue);cursor:pointer;pointer-events:auto}
-  .burger i,.burger i::before,.burger i::after{display:block;width:22px;height:2px;margin:0 auto;background:currentColor;content:""}
-  .burger i::before{transform:translateY(-7px)}
-  .burger i::after{transform:translateY(5px)}
-  .nav{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;background:#fff;pointer-events:auto;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
-  .header .nav a{position:static;transform:none;font-size:19px}
-  .header.is-open .nav{visibility:visible;opacity:1}
 }
 
 /* стикеры на телефоне: положение */
@@ -736,26 +700,3 @@ main{overflow-x:clip}
   .frame-wrap .s-flower  {right:2vw !important; left:auto !important;  top:90% !important; width:30vw !important}
 }
 
-/* =====================================================
-   ДОБАВЛЕНО: пункт «материалы» в шапке и бургер на телефоне.
-   Всё выше этой строки — без изменений.
-   ===================================================== */
-.nav a:nth-child(1){left:calc(40.25vw - 5px)}
-.nav a:nth-child(2){left:calc(50.8vw - 5px)}
-.nav a:nth-child(3){left:calc(62vw - 5px)}
-.nav a:nth-child(4){left:calc(71.4vw - 5px);right:auto}
-.nav a:nth-child(5){right:calc(var(--pad) - 5px)}
-.burger{display:none}
-
-/* ================= БУРГЕР (телефон) ================= */
-@media(max-width:700px){
-  .header{background:none;pointer-events:none}
-  .header .logo{display:none}
-  .burger{display:block;position:absolute;z-index:2;right:20px;top:calc(env(safe-area-inset-top,0px) + 8px);width:45px;height:45px;border:0;border-radius:50%;background:#fff;color:var(--blue);cursor:pointer;pointer-events:auto}
-  .burger i,.burger i::before,.burger i::after{display:block;width:22px;height:2px;margin:0 auto;background:currentColor;content:""}
-  .burger i::before{transform:translateY(-7px)}
-  .burger i::after{transform:translateY(5px)}
-  .nav{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;background:#fff;pointer-events:auto;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
-  .header .nav a{position:static;transform:none;font-size:19px}
-  .header.is-open .nav{visibility:visible;opacity:1}
-}
