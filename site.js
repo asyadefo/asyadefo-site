@@ -122,3 +122,71 @@
     vids.forEach(v => { v.muted = true; io.observe(v); });
   });
 })();
+
+
+
+
+/* ===== ДОБАВЛЕНО: материалы, бургер, чистые адреса, фавикон.
+   Вставить в самый конец site.js. Код выше не менять. ===== */
+(() => {
+  // asyadefo.ru/index.html -> asyadefo.ru
+  if (/\/index\.html$/.test(location.pathname)) {
+    history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
+  }
+
+  function setup() {
+    // ссылки без .html
+    document.querySelectorAll('a[href]').forEach(a => {
+      const href = a.getAttribute('href');
+      const clean = href
+        .replace(/^\/?index\.html/, '/')
+        .replace(/^\/?(materials(?:-year|-months|-wallpapers)?)\.html/, '/$1');
+      if (clean !== href) a.setAttribute('href', clean);
+    });
+
+    // фавикон: если на странице его нет, берём тот же, что на главной
+    if (!document.querySelector('link[rel~="icon"]')) {
+      fetch('/').then(r => r.text()).then(html => {
+        const page = new DOMParser().parseFromString(html, 'text/html');
+        const icons = page.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]');
+        icons.forEach(link => {
+          const copy = link.cloneNode();
+          copy.href = new URL(link.getAttribute('href'), location.origin + '/').href;
+          document.head.append(copy);
+        });
+      }).catch(() => {});
+    }
+
+    const header = document.querySelector('.header');
+    const nav = header && header.querySelector('.nav');
+    if (!nav) return;
+
+    // пункт «материалы» перед «связь», «работы» первыми, как в макете
+    const find = text => [...nav.children].find(a => a.textContent.trim() === text);
+    if (!find('материалы')) {
+      const a = document.createElement('a');
+      a.href = '/materials';
+      a.textContent = 'материалы';
+      if (location.pathname.startsWith('/materials')) a.className = 'active';
+      nav.insertBefore(a, find('связь') || null);
+    }
+    if (find('работы')) nav.prepend(find('работы'));
+
+    // бургер (на компьютере скрыт стилями)
+    if (header.querySelector('.burger')) return;
+    const burger = document.createElement('button');
+    burger.type = 'button';
+    burger.className = 'burger';
+    burger.setAttribute('aria-label', 'Меню');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.innerHTML = '<i></i>';
+    header.insertBefore(burger, nav);
+    const toggle = open => { header.classList.toggle('is-open', open); burger.setAttribute('aria-expanded', open); };
+    burger.addEventListener('click', () => toggle(!header.classList.contains('is-open')));
+    nav.addEventListener('click', e => { if (e.target.closest('a')) toggle(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
+  else setup();
+})();
