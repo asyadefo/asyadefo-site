@@ -51,12 +51,26 @@
       this.innerHTML =
         `<header class="header">` +
         `<a class="logo" href="${home ? '#top' : HOME}" aria-label="asyadefo"><img src="${LOGO}" alt="asyadefo"></a>` +
-        `<button class="burger" type="button" aria-label="Меню" aria-expanded="false"><i></i></button>` +
+        `<button class="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>` +
         `<nav class="nav">${links}</nav></header>`;
 
       // бургер на телефоне
       const header = this.querySelector('.header'), burger = this.querySelector('.burger');
-      const toggle = open => { header.classList.toggle('is-open', open); burger.setAttribute('aria-expanded', open); };
+      const toggle = open => {
+        header.classList.toggle('is-open', open);
+        document.documentElement.classList.toggle('menu-open', open);
+        burger.setAttribute('aria-expanded', open);
+      };
+      // телефон: в самом верху главной и материалов — только белый кружок, без логотипа
+      const top = () => {
+        const hero = home && document.querySelector('.hero');
+        const limit = hero ? hero.offsetHeight - header.offsetHeight : (location.pathname.startsWith('/materials') ? 20 : 0);
+        header.classList.toggle('is-top', scrollY < limit);
+      };
+      addEventListener('scroll', top, { passive: true });
+      addEventListener('resize', top);
+      addEventListener('load', top);
+      document.addEventListener('DOMContentLoaded', top);
       burger.addEventListener('click', () => toggle(!header.classList.contains('is-open')));
       header.querySelector('.nav').addEventListener('click', e => { if (e.target.closest('a')) toggle(false); });
       addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
